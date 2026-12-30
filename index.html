@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مكونات الحاسوب | تعلّم تكيّفي تفاعلي</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💻</text></svg>">
+<!-- خطوط Google: Cairo وTajawal -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* ===== متغيرات الألوان: وضع فاتح ووضع ليلي ===== */
+:root{
+  --bg:#eef2ff; --bg2:#e0e7ff; --card:#ffffff; --card2:#f5f7ff;
+  --text:#1e293b; --muted:#64748b; --line:#dbe3f5;
+  --blue:#2563eb; --blue2:#38bdf8; --violet:#7c3aed; --violet2:#a78bfa;
+  --ok:#16a34a; --okbg:#dcfce7; --bad:#dc2626; --badbg:#fee2e2;
+  --warn:#d97706; --warnbg:#fef3c7; --gold:#f59e0b;
+  --shadow:0 10px 30px rgba(37,60,140,.13); --radius:20px;
+}
+body.dark{
+  --bg:#0b1026; --bg2:#141b3d; --card:#171f42; --card2:#1e2752;
+  --text:#eef1ff; --muted:#a5aed6; --line:#2c3768;
+  --okbg:#12351f; --badbg:#3d1620; --warnbg:#3a2c10;
+  --shadow:0 10px 30px rgba(0,0,0,.45);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Cairo','Tajawal',Tahoma,sans-serif;background:linear-gradient(160deg,var(--bg),var(--bg2));color:var(--text);min-height:100vh;transition:background .3s,color .3s}
+button{font-family:inherit;cursor:pointer}
+input{font-family:inherit}
+
+/* ===== الشريط العلوي ===== */
+.topbar{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topbar-in{max-width:1080px;margin:auto;padding:10px 16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.logo{font-weight:900;font-size:1.15rem;display:flex;align-items:center;gap:8px}
+.logo .ic{font-size:1.5rem}
+.spacer{flex:1}
+.pill{background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:5px 14px;font-weight:800;font-size:.92rem;display:inline-flex;gap:6px;align-items:center}
+.icon-btn{background:var(--card2);border:1px solid var(--line);color:var(--text);border-radius:999px;width:40px;height:40px;font-size:1.05rem;display:inline-flex;align-items:center;justify-content:center}
+.icon-btn:hover{border-color:var(--violet2)}
+.progress-wrap{max-width:1080px;margin:auto;padding:0 16px 12px}
+.progress-label{display:flex;justify-content:space-between;font-size:.85rem;font-weight:700;color:var(--muted);margin-bottom:5px}
+.progress{height:14px;background:var(--card2);border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.progress-fill{height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,var(--blue2),var(--blue),var(--violet));transition:width .6s ease}
+.badges-row{max-width:1080px;margin:auto;padding:0 16px 10px;display:flex;gap:8px;flex-wrap:wrap}
+.badge{background:var(--card2);border:1px dashed var(--line);color:var(--muted);border-radius:999px;padding:3px 12px;font-size:.82rem;font-weight:700}
+.badge.earned{background:linear-gradient(90deg,#fef3c7,#fde68a);border:1px solid var(--gold);color:#92400e}
+body.dark .badge.earned{background:#3a2c10;color:#fcd34d}
+
+/* ===== المحتوى والبطاقات ===== */
+main{max-width:1080px;margin:auto;padding:22px 16px 60px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:26px;margin-bottom:20px}
+.hero{text-align:center;padding:40px 26px;background:linear-gradient(140deg,var(--card),var(--card2));position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:-40% auto auto -10%;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,rgba(124,58,237,.22),transparent 70%)}
+.hero::after{content:"";position:absolute;inset:auto -10% -50% auto;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,rgba(56,189,248,.25),transparent 70%)}
+.hero>*{position:relative;z-index:1}
+.hero .big{font-size:4rem;line-height:1}
+h1{font-size:clamp(1.7rem,5vw,2.6rem);margin:10px 0 6px;font-weight:900}
+h2{font-size:clamp(1.3rem,3.5vw,1.8rem);margin:0 0 10px;font-weight:900}
+h3{margin:0 0 8px;font-weight:800}
+.sub{color:var(--muted);font-size:1.05rem;line-height:1.9}
+.name-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:20px}
+.name-row input{flex:1 1 260px;max-width:380px;padding:14px 18px;font-size:1.05rem;border:2px solid var(--line);border-radius:14px;background:var(--card);color:var(--text);text-align:center}
+.name-row input:focus{outline:none;border-color:var(--violet)}
+.btn{border:none;border-radius:14px;padding:13px 28px;font-size:1.02rem;font-weight:800;color:#fff;background:linear-gradient(90deg,var(--blue),var(--violet));box-shadow:0 6px 18px rgba(80,70,220,.35);transition:transform .15s,opacity .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.btn.ghost{background:var(--card2);color:var(--text);border:1px solid var(--line);box-shadow:none}
+.btn.small{padding:9px 18px;font-size:.92rem}
+.btn.danger{background:linear-gradient(90deg,#dc2626,#f97316)}
+.chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.chip{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 16px;font-weight:700;font-size:.9rem}
+.stage-tag{display:inline-block;background:linear-gradient(90deg,var(--blue),var(--violet));color:#fff;border-radius:999px;padding:4px 16px;font-weight:800;font-size:.88rem;margin-bottom:12px}
+.q-meta{display:flex;justify-content:space-between;color:var(--muted);font-weight:700;font-size:.9rem;margin-bottom:8px;flex-wrap:wrap;gap:6px}
+.q-text{font-size:clamp(1.15rem,3vw,1.45rem);font-weight:800;line-height:1.9;margin:6px 0 18px}
+.options{display:grid;gap:12px}
+@media(min-width:640px){.options{grid-template-columns:1fr 1fr}}
+.opt{text-align:right;background:var(--card2);border:2px solid var(--line);border-radius:16px;padding:16px 18px;font-size:1.05rem;font-weight:700;color:var(--text);transition:border-color .15s,background .15s;line-height:1.7}
+.opt:hover{border-color:var(--violet2)}
+.opt.correct{background:var(--okbg);border-color:var(--ok)}
+.opt.wrong{background:var(--badbg);border-color:var(--bad)}
+.opt:disabled{cursor:default;opacity:.85}
+.feedback{border-radius:16px;padding:16px 18px;margin-top:18px;line-height:1.9;font-weight:600;display:none}
+.feedback.show{display:block}
+.feedback.ok{background:var(--okbg);border:1px solid var(--ok)}
+.feedback.hint{background:var(--warnbg);border:1px solid var(--warn)}
+.feedback.info{background:var(--card2);border:1px solid var(--line)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.actions .spacer{flex:1}
+
+/* بطاقات قابلة للقلب */
+.flip-grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));margin:18px 0}
+.flip{perspective:900px;height:210px;background:none;border:none;padding:0;text-align:center}
+.flip-in{position:relative;width:100%;height:100%;transition:transform .6s;transform-style:preserve-3d;display:block}
+.flip.flipped .flip-in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:18px;padding:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line)}
+.face.front{background:linear-gradient(150deg,var(--blue),var(--violet));color:#fff}
+.face.back{background:var(--card2);transform:rotateY(180deg);line-height:1.85;font-weight:600}
+.face .ic{font-size:2.6rem}
+.face .t{font-weight:900;font-size:1.15rem}
+.face .tap{font-size:.82rem;opacity:.85}
+
+/* شبكات شرح */
+.grid2{display:grid;gap:16px}
+@media(min-width:720px){.grid2{grid-template-columns:1fr 1fr}}
+.mini{background:var(--card2);border:1px solid var(--line);border-radius:16px;padding:18px;line-height:1.9}
+.mini .ic{font-size:1.8rem}
+table{width:100%;border-collapse:collapse;line-height:1.8}
+th,td{border:1px solid var(--line);padding:10px 12px;text-align:right}
+th{background:var(--card2)}
+
+/* مختبر التصنيف */
+.lab-items{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0;min-height:56px;background:var(--card2);border:1px dashed var(--line);border-radius:16px;padding:14px}
+.lab-item{background:linear-gradient(90deg,var(--blue),var(--violet));color:#fff;border:none;border-radius:999px;padding:10px 18px;font-weight:800;font-size:1rem;cursor:grab;touch-action:manipulation}
+.lab-item.selected{outline:3px solid var(--gold);outline-offset:2px}
+.lab-item.placed-ok{background:linear-gradient(90deg,#16a34a,#22c55e);cursor:default}
+.bins{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.bin{background:var(--card2);border:2px dashed var(--line);border-radius:16px;padding:14px;min-height:130px;transition:border-color .15s,background .15s}
+.bin.over{border-color:var(--violet);background:color-mix(in srgb,var(--violet) 12%,var(--card2))}
+.bin h4{margin:0 0 4px;font-size:1rem}
+.bin .hintline{color:var(--muted);font-size:.82rem;margin-bottom:10px;line-height:1.6}
+.bin .slot{display:flex;flex-wrap:wrap;gap:8px}
+.bin .lab-item{font-size:.9rem;padding:7px 14px}
+
+/* النتيجة ولوحة المعلم */
+.score-big{font-size:3.4rem;font-weight:900;background:linear-gradient(90deg,var(--blue),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1.2}
+.stat-grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));margin:18px 0}
+.stat{background:var(--card2);border:1px solid var(--line);border-radius:16px;padding:16px;text-align:center}
+.stat .v{font-size:1.7rem;font-weight:900}
+.stat .k{color:var(--muted);font-weight:700;font-size:.9rem}
+.modal-bg{position:fixed;inset:0;background:rgba(10,14,40,.55);display:none;align-items:center;justify-content:center;z-index:100;padding:16px}
+.modal-bg.show{display:flex}
+.modal{background:var(--card);border-radius:20px;padding:26px;max-width:420px;width:100%;box-shadow:var(--shadow);text-align:center}
+.modal input{width:100%;padding:13px;font-size:1.2rem;text-align:center;border:2px solid var(--line);border-radius:12px;background:var(--card2);color:var(--text);letter-spacing:4px}
+.teacher-link{background:none;border:none;color:var(--muted);font-weight:700;font-size:.88rem;text-decoration:underline}
+footer{text-align:center;color:var(--muted);padding:0 16px 34px;font-weight:600;line-height:1.9}
+.hidden{display:none!important}
+@media(max-width:560px){.badges-row{gap:5px}.badge{font-size:.72rem;padding:2px 8px}.pill{font-size:.82rem;padding:4px 10px}.card{padding:20px 16px}.hero{padding:30px 16px}.btn{width:100%}.actions .btn{width:auto;flex:1}.name-row .btn{width:100%}}
+@media print{.topbar,footer,.actions,.teacher-link{display:none!important}body{background:#fff}}
+</style>
+</head>
+<body>
+
+<!-- ===== الشريط العلوي: النقاط والتقدم والشارات وأزرار الصوت والوضع الليلي ===== -->
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="logo"><span class="ic">💻</span> مكونات الحاسوب</div>
+    <div class="spacer"></div>
+    <span class="pill" id="studentPill" data-testid="student-pill">👋 أهلًا بك</span>
+    <span class="pill" data-testid="points-pill">⭐ <span id="pointsVal">0</span> نقطة</span>
+    <button class="icon-btn" id="soundBtn" data-testid="sound-btn" title="تشغيل/كتم الصوت" aria-label="الصوت">🔊</button>
+    <button class="icon-btn" id="darkBtn" data-testid="dark-btn" title="الوضع الليلي" aria-label="الوضع الليلي">🌙</button>
+  </div>
+  <div class="progress-wrap">
+    <div class="progress-label"><span id="stageLabel">البداية</span><span><span id="progressPct">0</span>%</span></div>
+    <div class="progress"><div class="progress-fill" id="progressFill"></div></div>
+  </div>
+  <div class="badges-row" id="badgesRow"></div>
+</header>
+
+<main id="app" data-testid="app"></main>
+
+<footer>
+  درس تفاعلي تكيّفي في مكونات الحاسوب — تقدّمك يُحفظ تلقائيًا على هذا الجهاز.<br>
+  <button class="teacher-link" id="teacherBtn" data-testid="teacher-btn">👩‍🏫 لوحة المعلم</button>
+</footer>
+
+<!-- ===== نافذة إدخال رمز المعلم ===== -->
+<div class="modal-bg" id="pinModal">
+  <div class="modal">
+    <h3>👩‍🏫 لوحة المعلم</h3>
+    <p class="sub">أدخل رمز المعلم المكوّن من 4 أرقام لعرض ملخص أداء الطالب.</p>
+    <input id="pinInput" data-testid="pin-input" type="password" inputmode="numeric" maxlength="4" placeholder="••••" autocomplete="off">
+    <p id="pinError" style="color:var(--bad);font-weight:800;min-height:1.4em"></p>
+    <div class="actions">
+      <button class="btn ghost" id="pinCancel">إلغاء</button>
+      <button class="btn" id="pinOk" data-testid="pin-ok">دخول</button>
+    </div>
+  </div>
+</div>
+
+<script>
+"use strict";
+/* ============================================================
+   درس «مكونات الحاسوب» — تعلّم تكيّفي بملف واحد
+   المراحل: ترحيب ← اختبار قبلي تشخيصي (5 أسئلة بلا تغذية راجعة)
+   ← مسار تكيّفي (تأسيسي/تطبيقي/إثرائي) ← مختبر التصنيف
+   ← لعبة «اكتشف الدور» ← اختبار بعدي مستقل ← النتيجة
+   ولوحة معلم محمية برمز PIN.
+   ============================================================ */
+
+/* ⚠️ رمز المعلم المؤقت: يجب تغييره قبل نشر الموقع للطلاب.
+   تنبيه: أي رمز داخل كود الواجهة الأمامية يمكن قراءته من مصدر الصفحة،
+   فهو حماية خفيفة لعرض الملخص فقط وليس حماية حقيقية للبيانات. */
+const TEACHER_PIN = "2468";
+
+const STORAGE_KEY = "computer-components-adaptive-v1";
+
+/* ---------- بنك الأسئلة القبلية التشخيصية (5 أسئلة) ---------- */
+/* skill = المهارة المقاسة، تُستخدم لحساب نقاط الضعف في لوحة المعلم */
+const DIAGNOSTIC = [
+  {skill:"المكونات المادية والبرمجية", q:"أيٌّ مما يلي يُعدّ من المكونات المادية (Hardware)؟",
+   options:["نظام التشغيل Windows","المعالج CPU","المتصفح","برنامج معالجة النصوص"], answer:1},
+  {skill:"وحدات الإدخال والإخراج", q:"لوحة المفاتيح تُصنَّف ضمن وحدات:",
+   options:["الإخراج","التخزين","الإدخال","المعالجة"], answer:2},
+  {skill:"المعالج والذاكرة", q:"ما وظيفة المعالج (CPU) الأساسية؟",
+   options:["عرض الصور على الشاشة","تنفيذ العمليات والتعليمات","تخزين الملفات نهائيًا","تشغيل الموسيقى"], answer:1},
+  {skill:"البرمجيات وأنظمة التشغيل", q:"أيٌّ مما يلي هو نظام تشغيل؟",
+   options:["متصفح الإنترنت","لعبة إلكترونية","Windows","برنامج الرسم"], answer:2},
+  {skill:"المعالج والذاكرة", q:"عند إطفاء الحاسوب، ماذا يحدث للبيانات الموجودة في الذاكرة العشوائية RAM؟",
+   options:["تبقى محفوظة دائمًا","تُمسح وتختفي","تنتقل إلى الشاشة","تتحول إلى برنامج"], answer:1},
+];
+
+/* ---------- محتوى المسارات الثلاثة (مختلف فعلًا في العمق والدعم) ---------- */
+const TRACKS = {
+  foundation:{
+    name:"المسار التأسيسي", icon:"🌱",
+    intro:"سنبدأ من الصفر وبخطوات صغيرة، مع تشبيهات من حياتك اليومية وبطاقات تفاعلية. لا تستعجل، كل فكرة سنبنيها معًا.",
+    cards:[
+      {icon:"🧠", title:"المعالج CPU", back:"مثل «العقل» في جسمك: يفكّر وينفّذ الأوامر ويحسب كل شيء داخل الحاسوب."},
+      {icon:"🖥️", title:"الشاشة", back:"مثل «العينين» لكن بالعكس: تعرض لك الصور والنصوص، فهي وحدة إخراج."},
+      {icon:"⌨️", title:"لوحة المفاتيح", back:"مثل «الأذنين واليدين»: تُدخل بها الحروف والأوامر إلى الحاسوب، فهي وحدة إدخال."},
+      {icon:"💾", title:"القرص الصلب SSD", back:"مثل «الدفتر» الذي تحتفظ فيه بملفاتك حتى بعد إطفاء الحاسوب: وحدة تخزين."},
+      {icon:"🪟", title:"نظام التشغيل", back:"مثل «مدير المدرسة»: ينظّم عمل كل القطع والبرامج، مثل Windows. وهو برمجيات وليس قطعة ملموسة."},
+      {icon:"🌐", title:"المتصفح", back:"برنامج تفتح به مواقع الإنترنت، مثل Chrome. برمجيات تطبيقية تستخدمها أنت مباشرة."},
+    ],
+    examples:[
+      {icon:"🍳", title:"تشبيه المطبخ", text:"تخيّل الحاسوب مطبخًا: المعالج هو الطبّاخ، والذاكرة RAM هي طاولة العمل التي يضع عليها ما يطبخه الآن، والقرص SSD هو الثلاجة التي يحفظ فيها المكونات لوقت طويل، ونظام التشغيل هو من ينظّم المطبخ كله."},
+      {icon:"✋", title:"قاعدة سريعة للتمييز", text:"اسأل نفسك: هل أستطيع لمس هذا الشيء بيدي؟ إذا نعم فهو مكوّن مادي (Hardware) مثل الشاشة والمعالج. وإذا كان برنامجًا يعمل داخل الحاسوب فهو برمجيات (Software) مثل المتصفح ونظام التشغيل."},
+    ],
+    practice:[
+      {skill:"المكونات المادية والبرمجية", q:"هل «الفأرة» مكوّن مادي أم برمجيات؟",
+       options:["مكوّن مادي، لأنني ألمسها بيدي","برمجيات، لأنها تتحرك على الشاشة","نظام تشغيل","وحدة تخزين"], answer:0,
+       hint:"تذكّر قاعدة اللمس: ما تستطيع إمساكه بيدك فهو مادي.", explain:"أحسنت! الفأرة قطعة ملموسة، إذن هي مكوّن مادي، وهي أيضًا وحدة إدخال."},
+      {skill:"وحدات الإدخال والإخراج", q:"الطابعة تُخرج الورق المطبوع، فهي وحدة:",
+       options:["إدخال","إخراج","معالجة","تخزين"], answer:1,
+       hint:"هل الطابعة تأخذ منك شيئًا أم تعطيك شيئًا جاهزًا؟", explain:"صحيح! الطابعة تعطيك نتيجة ملموسة، فهي وحدة إخراج مثل الشاشة والسماعات."},
+      {skill:"البرمجيات وأنظمة التشغيل", q:"أيٌّ مما يلي برنامج تطبيقي تستخدمه بنفسك؟",
+       options:["المعالج","اللوحة الأم","برنامج الرسم","الشاشة"], answer:2,
+       hint:"ابحث عن الشيء الذي تفتحه وتعمل عليه بنفسك، لا القطع الملموسة.", explain:"تمام! برنامج الرسم برمجيات تطبيقية، أما الباقي فقطع مادية."},
+    ],
+  },
+  applied:{
+    name:"المسار التطبيقي", icon:"🛠️",
+    intro:"عندك أساس جيد! سنركّز على تصنيف القطع ووظائفها عمليًا، وستركّب حاسوبًا افتراضيًا باختيار القطع المناسبة لكل مهمة.",
+    table:[
+      ["المعالج CPU","معالجة","تنفيذ التعليمات والعمليات الحسابية والمنطقية"],
+      ["الذاكرة RAM","ذاكرة مؤقتة","حفظ البيانات قيد الاستخدام الآن، وتُمسح عند الإطفاء"],
+      ["القرص SSD","تخزين","حفظ الملفات والبرامج بشكل دائم وسريع"],
+      ["اللوحة الأم","ربط ومعالجة","تربط جميع القطع وتسمح لها بتبادل البيانات"],
+      ["الشاشة والطابعة","إخراج","عرض النتائج أو طباعتها للمستخدم"],
+      ["لوحة المفاتيح والفأرة","إدخال","إدخال البيانات والأوامر إلى الحاسوب"],
+      ["نظام التشغيل","برمجيات نظام","إدارة القطع والملفات وتشغيل البرامج"],
+      ["المتصفح وبرامج المكتب","برمجيات تطبيقية","أدوات يستخدمها الإنسان لإنجاز مهامه"],
+    ],
+    practice:[
+      {skill:"المعالج والذاكرة", q:"«ركّب حاسوبك»: طالب يفتح برامج كثيرة معًا ويشتكي من البطء عند التنقّل بينها. أي ترقية أنسب أولًا؟",
+       options:["شاشة أكبر","زيادة الذاكرة RAM","لوحة مفاتيح جديدة","طابعة أسرع"], answer:1,
+       hint:"البرامج المفتوحة الآن تسكن في ذاكرة مؤقتة… ما اسمها؟", explain:"صحيح! RAM الأكبر تعني مساحة عمل أوسع للبرامج المفتوحة معًا."},
+      {skill:"التخزين", q:"«ركّب حاسوبك»: تريد حفظ صور العائلة وملفات المدرسة حتى بعد إطفاء الجهاز. أين تُحفظ؟",
+       options:["في RAM","في المعالج","في قرص SSD","في الشاشة"], answer:2,
+       hint:"ابحث عن وحدة التخزين الدائم، لا المؤقت.", explain:"أحسنت! SSD يحفظ الملفات دائمًا، أما RAM فتُمسح عند الإطفاء."},
+      {skill:"وحدات الإدخال والإخراج", q:"«ركّب حاسوبك»: لعرض عرضك التقديمي أمام الصف تحتاج أساسًا إلى:",
+       options:["وحدة إخراج كالشاشة أو جهاز العرض","قرص تخزين إضافي","نظام تشغيل ثانٍ","فأرة لاسلكية"], answer:0,
+       hint:"العرض يعني إظهار النتيجة للآخرين… إدخال أم إخراج؟", explain:"تمام! الشاشة وجهاز العرض وحدتا إخراج تعرضان النتيجة."},
+      {skill:"البرمجيات وأنظمة التشغيل", q:"ركّبت كل القطع، لكن الحاسوب لا يشغّل أي برنامج. ما العنصر الناقص غالبًا؟",
+       options:["متصفح إنترنت","نظام التشغيل","سماعات","كاميرا"], answer:1,
+       hint:"من «المدير» الذي ينظّم القطع ويشغّل البرامج؟", explain:"صحيح! بلا نظام تشغيل لا تستطيع القطع العمل معًا ولا تشغيل البرامج."},
+    ],
+  },
+  enrichment:{
+    name:"المسار الإثرائي", icon:"🚀",
+    intro:"مستواك متقدم! سنتعمق في العلاقة بين المعالج والذاكرة RAM ووحدات التخزين، ونحلّ أعطالًا افتراضية كمهندس صيانة.",
+    deep:[
+      {icon:"⚡", title:"رحلة البيانات: SSD ← RAM ← CPU", text:"عند فتح برنامج، تُنسخ بياناته من قرص SSD (بطيء نسبيًا لكنه دائم) إلى RAM (أسرع بكثير لكنها مؤقتة)، ثم يأخذ المعالج التعليمات من RAM وينفّذها. لذلك سرعة الحاسوب تعتمد على توازن الثلاثة، لا على قطعة واحدة فقط."},
+      {icon:"🧩", title:"عنق الزجاجة (Bottleneck)", text:"إذا كان المعالج قويًا جدًا لكن RAM صغيرة، سيضطر الحاسوب لاستخدام القرص كذاكرة بديلة بطيئة، فيظهر البطء رغم قوة المعالج. أضعف حلقة في السلسلة تحدّد الأداء الكلي."},
+      {icon:"🔌", title:"دور اللوحة الأم والناقل", text:"اللوحة الأم ليست مجرد حامل للقطع؛ مساراتها (النواقل) تنقل البيانات بين المعالج والذاكرة والتخزين، وسرعتها تؤثر في مدى استفادة القطع من قوتها."},
+    ],
+    practice:[
+      {skill:"المعالج والذاكرة", q:"حاسوب بمعالج حديث قوي وRAM بحجم 4GB يبطأ بشدة مع برامج كثيرة. التفسير الأدق:",
+       options:["المعالج ضعيف","عنق زجاجة: RAM الصغيرة تجبر النظام على استخدام القرص البطيء","الشاشة صغيرة","نظام التشغيل قديم حتمًا"], answer:1,
+       hint:"فكّر في أضعف حلقة في سلسلة SSD ← RAM ← CPU.", explain:"دقيق! قوة المعالج لا تنفع إذا خنقته ذاكرة صغيرة؛ هذا هو عنق الزجاجة."},
+      {skill:"التخزين", q:"لماذا يُفتح البرنامج أسرع في المرة الثانية غالبًا دون إطفاء الجهاز؟",
+       options:["لأن المعالج تعلّم البرنامج","لأن أجزاء منه ما زالت في RAM","لأن SSD يصبح أسرع مع الوقت","لأن الشاشة حفظته"], answer:1,
+       hint:"أين تسكن البيانات قيد الاستخدام الآن؟", explain:"صحيح! بقاء أجزاء البرنامج في RAM يختصر رحلتها من القرص."},
+      {skill:"الأعطال والتشخيص", q:"عطل افتراضي: الجهاز يعمل والمراوح تدور، لكن الشاشة سوداء ولا يظهر شعار نظام التشغيل. أول خطوات التشخيص المنطقية:",
+       options:["استبدال القرص فورًا","فحص توصيل الشاشة وإعادة تركيب شرائح RAM","تثبيت متصفح جديد","زيادة حجم الشاشة"], answer:1,
+       hint:"ابدأ بالأسباب الأبسط والأقرب لعرض المشكلة قبل استبدال القطع.", explain:"منهجي! فحص التوصيلات والذاكرة أولًا يوفر الوقت والمال قبل أي استبدال."},
+      {skill:"الأعطال والتشخيص", q:"عطل افتراضي: بعد تركيب قرص SSD جديد اختفت ملفات الطالب من سطح المكتب. التفسير الأرجح:",
+       options:["الملفات كانت على القرص القديم ولم تُنقل","RAM مسحت الملفات","المعالج حذفها","الشاشة أخفتها"], answer:0,
+       hint:"أين تعيش الملفات بشكل دائم؟ وماذا حدث لتلك القطعة؟", explain:"صحيح! الملفات الدائمة على وحدة التخزين، واستبدالها دون نقل يعني غيابها."},
+    ],
+  },
+};
+
+/* ---------- مختبر التصنيف ---------- */
+const LAB_CATEGORIES = [
+  {id:"input", name:"⌨️ إدخال", hint:"تُدخل البيانات والأوامر"},
+  {id:"output", name:"🖥️ إخراج", hint:"تعرض النتائج للمستخدم"},
+  {id:"processing", name:"🧠 معالجة وربط", hint:"تنفّذ العمليات وتربط القطع"},
+  {id:"storage", name:"💾 تخزين", hint:"تحفظ الملفات بشكل دائم"},
+  {id:"system", name:"🪟 برمجيات نظام", hint:"تدير الحاسوب وقطعه"},
+  {id:"app", name:"📱 برمجيات تطبيقية", hint:"يستخدمها الإنسان لمهامه"},
+];
+const LAB_ITEMS = [
+  {id:"cpu", name:"المعالج CPU", cat:"processing", why:"المعالج ينفّذ العمليات، فهو قلب المعالجة."},
+  {id:"motherboard", name:"اللوحة الأم", cat:"processing", why:"اللوحة الأم تربط القطع وتنقل البيانات بينها."},
+  {id:"screen", name:"الشاشة", cat:"output", why:"الشاشة تعرض النتائج، فهي إخراج."},
+  {id:"printer", name:"الطابعة", cat:"output", why:"الطابعة تُخرج النتيجة على الورق، فهي إخراج."},
+  {id:"keyboard", name:"لوحة المفاتيح", cat:"input", why:"بلوحة المفاتيح تُدخل الحروف والأوامر."},
+  {id:"mouse", name:"الفأرة", cat:"input", why:"الفأرة تُدخل أوامر التأشير والنقر."},
+  {id:"ssd", name:"القرص الصلب SSD", cat:"storage", why:"SSD يحفظ الملفات بشكل دائم."},
+  {id:"os", name:"نظام التشغيل", cat:"system", why:"نظام التشغيل يدير القطع والبرامج."},
+  {id:"browser", name:"المتصفح", cat:"app", why:"المتصفح تطبيق تستخدمه لتصفح الإنترنت."},
+  {id:"paint", name:"برنامج الرسم", cat:"app", why:"برنامج الرسم تطبيق لإنجاز مهمة محددة."},
+];
+
+/* ---------- لعبة «اكتشف الدور»: سيناريوهات حسب المسار ---------- */
+const ROLE_GAME = {
+  foundation:[
+    {skill:"المعالج والذاكرة", q:"الحاسوب بطيء عند فتح ألعاب وبرامج كثيرة معًا. أي مكوّن يساعدنا تطويره؟",
+     options:["الذاكرة RAM","الشاشة","لوحة المفاتيح"], answer:0,
+     hint:"البرامج المفتوحة معًا تحتاج «طاولة عمل» أوسع.", explain:"أحسنت! RAM الأكبر تستوعب برامج أكثر معًا."},
+    {skill:"التخزين", q:"امتلأ الحاسوب بالصور ولم يعد يقبل ملفات جديدة. المشكلة في:",
+     options:["الفأرة","وحدة التخزين SSD","السماعات"], answer:1,
+     hint:"أين تُحفظ الصور بشكل دائم؟", explain:"صحيح! امتلاء التخزين يمنع حفظ ملفات جديدة."},
+    {skill:"وحدات الإدخال والإخراج", q:"تريد سماع صوت الدرس المسجل. تحتاج إلى وحدة:",
+     options:["إدخال","إخراج كالسماعات","تخزين"], answer:1,
+     hint:"الصوت يصلك كنتيجة… إدخال أم إخراج؟", explain:"تمام! السماعات وحدة إخراج صوتية."},
+  ],
+  applied:[
+    {skill:"المعالج والذاكرة", q:"بطء واضح عند فتح عدة برامج معًا والتنقل بينها، لكن البرنامج الواحد يعمل جيدًا. المكوّن المرشح للتطوير:",
+     options:["الذاكرة RAM","الشاشة","الطابعة"], answer:0,
+     hint:"المشكلة تظهر مع تعدد البرامج المفتوحة، لا مع برنامج واحد.", explain:"دقيق! تعدد البرامج يضغط على RAM أولًا."},
+    {skill:"التخزين", q:"إقلاع الحاسوب وفتح البرامج بطيئان جدًا رغم RAM كافية، والقرص قديم ميكانيكي. الحل الأنسب:",
+     options:["استبداله بقرص SSD","شاشة أكبر","فأرة جديدة"], answer:0,
+     hint:"رحلة البيانات تبدأ من وحدة التخزين.", explain:"صحيح! SSD يسرّع الإقلاع وفتح البرامج بشكل ملحوظ."},
+    {skill:"البرمجيات وأنظمة التشغيل", q:"برنامج جديد يرفض التثبيت ويطلب تحديث النظام. العنصر المعني هو:",
+     options:["المعالج","نظام التشغيل","اللوحة الأم"], answer:1,
+     hint:"من يدير تثبيت البرامج وتوافقها؟", explain:"أحسنت! نظام التشغيل مسؤول عن التوافق والتثبيت."},
+  ],
+  enrichment:[
+    {skill:"الأعطال والتشخيص", q:"معالج قوي وSSD سريع، لكن فتح 20 تبويبًا في المتصفح يجمّد الجهاز. التشخيص الأرجح:",
+     options:["عنق زجاجة في RAM","ضعف الشاشة","بطء لوحة المفاتيح"], answer:0,
+     hint:"كل تبويب يستهلك من ذاكرة العمل المؤقتة.", explain:"صحيح! التبويبات الكثيرة تستهلك RAM حتى الاختناق."},
+    {skill:"المعالج والذاكرة", q:"مهمة تحويل فيديو طويل تستغرق وقتًا رغم RAM كبيرة وSSD سريع. العنصر المحدِّد غالبًا:",
+     options:["قوة المعالج CPU","حجم الشاشة","سرعة الطابعة"], answer:0,
+     hint:"تحويل الفيديو عمليات حسابية مكثفة… من ينفّذها؟", explain:"دقيق! المهام الحسابية المكثفة تعتمد على المعالج."},
+    {skill:"الأعطال والتشخيص", q:"بعد زيادة RAM لم يتغير أداء لعبة تعتمد على بطاقة الرسوميات. الدرس المستفاد:",
+     options:["RAM لا فائدة منها","الترقية تنفع فقط إذا عالجت عنق الزجاجة الفعلي","اللعبة تحتاج شاشة أكبر","يجب استبدال كل القطع"], answer:1,
+     hint:"أضعف حلقة في هذه المهمة ليست الذاكرة.", explain:"ممتاز! التشخيص الصحيح قبل الترقية هو جوهر الصيانة الذكية."},
+  ],
+};
+
+/* ---------- الاختبار البعدي المستقل (أسئلة جديدة، بلا تغذية راجعة أثناءه) ---------- */
+const POSTTEST = [
+  {skill:"المكونات المادية والبرمجية", q:"أيٌّ مما يلي برمجيات تطبيقية؟",
+   options:["اللوحة الأم","برنامج معالجة النصوص","المعالج","القرص SSD"], answer:1},
+  {skill:"وحدات الإدخال والإخراج", q:"الميكروفون يُصنَّف وحدة:",
+   options:["إخراج","إدخال","تخزين","معالجة"], answer:1},
+  {skill:"المعالج والذاكرة", q:"الفرق الجوهري بين RAM وSSD هو أن:",
+   options:["RAM دائمة وSSD مؤقتة","RAM مؤقتة وسريعة وSSD دائم","كلاهما يعرض الصور","لا فرق بينهما"], answer:1},
+  {skill:"البرمجيات وأنظمة التشغيل", q:"وظيفة نظام التشغيل الأساسية:",
+   options:["طباعة المستندات","إدارة القطع والملفات وتشغيل البرامج","تصفح الإنترنت فقط","رسم الصور"], answer:1},
+  {skill:"التخزين", q:"أردت الاحتفاظ بمشروعك بعد إطفاء الحاسوب. تحفظه في:",
+   options:["RAM","المعالج","قرص SSD","الشاشة"], answer:2},
+];
+
+const BADGES = [
+  {id:"start", icon:"🌟", name:"البداية القوية"},
+  {id:"classifier", icon:"🗂️", name:"المصنّف الدقيق"},
+  {id:"detective", icon:"🕵️", name:"محقق الأدوار"},
+  {id:"persevere", icon:"💪", name:"المثابر"},
+  {id:"mastery", icon:"🏆", name:"الإتقان"},
+];
+
+/* ---------- حالة الطالب وحفظها في localStorage ---------- */
+function freshState(){
+  return {name:"", stage:"welcome", diagIndex:0, diagAnswers:[], diagScore:null, track:null,
+    points:0, badges:[], practiceIndex:0, practiceDone:false, flipped:[],
+    labPlacements:{}, labDone:false, roleIndex:0, roleDone:false,
+    postIndex:0, postAnswers:[], postScore:null,
+    weaknesses:{}, history:[], muted:false, dark:false, completed:false, startedAt:null};
+}
+let S = freshState();
+try{
+  const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+  if(saved && typeof saved === "object") S = Object.assign(freshState(), saved);
+}catch(e){ /* تجاهل بيانات تالفة وابدأ من جديد */ }
+
+function save(){ try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(S)); }catch(e){} }
+function award(points){ S.points += points; }
+function earnBadge(id){ if(!S.badges.includes(id)) S.badges.push(id); }
+function markWeak(skill){ S.weaknesses[skill] = (S.weaknesses[skill]||0) + 1; }
+function logHistory(text){ S.history.push(text); }
+
+/* ---------- المؤثرات الصوتية بـ Web Audio API ---------- */
+let audioCtx = null;
+function beep(freq, dur, delay, type){
+  if(S.muted) return;
+  try{
+    audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+    const t = audioCtx.currentTime + (delay||0);
+    const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+    osc.type = type || "sine"; osc.frequency.value = freq;
+    gain.gain.setValueAtTime(0.12, t);
+    gain.gain.exponentialRampToValueAtTime(0.001, t + dur);
+    osc.connect(gain).connect(audioCtx.destination);
+    osc.start(t); osc.stop(t + dur);
+  }catch(e){ /* الصوت اختياري، لا نوقف الدرس بسببه */ }
+}
+const soundOk   = () => { beep(660,.15,0); beep(880,.2,.12); };
+const soundBad  = () => { beep(220,.25,0,"triangle"); };
+const soundWin  = () => { [523,659,784,1046].forEach((f,i)=>beep(f,.22,i*.14)); };
+const soundClick= () => { beep(520,.07,0); };
+
+/* ---------- الشريط العلوي: تقدم ونقاط وشارات ---------- */
+const STAGE_LABELS = {welcome:"البداية", diagnostic:"الاختبار القبلي التشخيصي", track:"المسار التكيّفي",
+  lab:"مختبر التصنيف", role:"لعبة اكتشف الدور", posttest:"الاختبار البعدي", result:"النتيجة", teacher:"لوحة المعلم"};
+function progressPercent(){
+  switch(S.stage){
+    case "welcome": return 0;
+    case "diagnostic": return 5 + Math.round(15 * S.diagIndex / DIAGNOSTIC.length);
+    case "track": return 25 + Math.round(20 * Math.min(S.practiceIndex,3) / 3);
+    case "lab": return 50 + Math.round(15 * Object.keys(S.labPlacements).length / LAB_ITEMS.length);
+    case "role": return 68 + Math.round(12 * S.roleIndex / 3);
+    case "posttest": return 82 + Math.round(15 * S.postIndex / POSTTEST.length);
+    case "result": return 100;
+    default: return S.completed ? 100 : 0;
+  }
+}
+function renderTop(){
+  document.body.classList.toggle("dark", !!S.dark);
+  document.getElementById("pointsVal").textContent = S.points;
+  document.getElementById("studentPill").textContent = S.name ? "👋 أهلًا " + S.name : "👋 أهلًا بك";
+  document.getElementById("soundBtn").textContent = S.muted ? "🔇" : "🔊";
+  document.getElementById("darkBtn").textContent = S.dark ? "☀️" : "🌙";
+  const pct = progressPercent();
+  document.getElementById("progressFill").style.width = pct + "%";
+  document.getElementById("progressPct").textContent = pct;
+  document.getElementById("stageLabel").textContent = STAGE_LABELS[S.stage] || "";
+  document.getElementById("badgesRow").innerHTML = BADGES.map(b =>
+    `<span class="badge ${S.badges.includes(b.id)?"earned":""}">${b.icon} ${b.name}</span>`).join("");
+}
+document.getElementById("soundBtn").onclick = () => { S.muted = !S.muted; save(); renderTop(); if(!S.muted) soundClick(); };
+document.getElementById("darkBtn").onclick = () => { S.dark = !S.dark; save(); renderTop(); };
+
+const app = document.getElementById("app");
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+/* ============================================================
+   شاشة الترحيب: اسم الطالب واستئناف التقدم المحفوظ
+   ============================================================ */
+function renderWelcome(){
+  window.scrollTo({top:0});
+  S.stage = "welcome"; save(); renderTop();
+  const hasProgress = S.name && (S.diagScore !== null || S.diagIndex > 0) && !S.completed;
+  app.innerHTML = `
+  <section class="card hero">
+    <div class="big">💻🧩</div>
+    <h1>مكونات الحاسوب</h1>
+    <p class="sub">رحلة تفاعلية تتكيّف مع مستواك: اختبار قصير أولًا، ثم مسار يناسبك،
+    ومختبر تصنيف بالسحب والإفلات، ولعبة «اكتشف الدور»، واختبار أخير يقيس تقدّمك.</p>
+    ${hasProgress ? `
+      <div class="feedback info show" data-testid="resume-box">
+        👋 مرحبًا بعودتك يا <b>${esc(S.name)}</b>! تقدّمك محفوظ على هذا الجهاز
+        (${S.points} نقطة${S.track ? "، " + TRACKS[S.track].name : ""}).
+      </div>
+      <div class="actions" style="justify-content:center">
+        <button class="btn" id="resumeBtn" data-testid="resume-btn">▶️ أكمل من حيث توقفت</button>
+        <button class="btn ghost" id="newStudentBtn" data-testid="new-student-btn">طالب جديد</button>
+      </div>` : `
+      <div class="name-row">
+        <input id="nameInput" data-testid="name-input" type="text" maxlength="40"
+               placeholder="✏️ اكتب اسمك هنا" value="${esc(S.name||"")}" autocomplete="name">
+        <button class="btn" id="startBtn" data-testid="start-btn">🚀 ابدأ الرحلة</button>
+      </div>
+      ${S.completed ? `<p class="sub">🏆 أكملت الدرس سابقًا يا ${esc(S.name)}! يمكنك البدء من جديد لتحسين نتيجتك.</p>` : ""}`}
+    <div class="chips">
+      <span class="chip">🎯 5 أسئلة تشخيصية</span>
+      <span class="chip">🛤️ 3 مسارات تكيّفية</span>
+      <span class="chip">🗂️ مختبر تصنيف</span>
+      <span class="chip">🕵️ لعبة اكتشف الدور</span>
+      <span class="chip">⭐ نقاط وشارات</span>
+    </div>
+  </section>`;
+  if(hasProgress){
+    document.getElementById("resumeBtn").onclick = () => { soundClick(); resumeStage(); };
+    document.getElementById("newStudentBtn").onclick = resetAll;
+  }else{
+    const input = document.getElementById("nameInput");
+    const start = () => {
+      const name = input.value.trim();
+      if(!name){ input.focus(); input.style.borderColor = "var(--bad)"; return; }
+      const keepPrefs = {muted:S.muted, dark:S.dark};
+      S = Object.assign(freshState(), keepPrefs, {name, startedAt:new Date().toISOString()});
+      earnBadge("start"); save(); soundOk(); renderDiagnostic();
+    };
+    document.getElementById("startBtn").onclick = start;
+    input.addEventListener("keydown", e => { if(e.key === "Enter") start(); });
+  }
+}
+function resetAll(){
+  if(!confirm("سيُحذف تقدّم الطالب الحالي من هذا الجهاز. هل أنت متأكد؟")) return;
+  const keepPrefs = {muted:S.muted, dark:S.dark};
+  S = Object.assign(freshState(), keepPrefs); save(); renderWelcome();
+}
+function resumeStage(){
+  if(S.completed || S.postScore !== null) return renderResult();
+  if(S.roleDone) return renderPosttest();
+  if(S.labDone) return renderRole();
+  if(S.practiceDone) return renderLab();
+  if(S.track) return renderTrack();
+  return renderDiagnostic();
+}
+
+/* ============================================================
+   الاختبار القبلي التشخيصي: 5 أسئلة بلا أي تغذية راجعة أثناءه
+   ============================================================ */
+function renderDiagnostic(){
+  window.scrollTo({top:0});
+  S.stage = "diagnostic"; save(); renderTop();
+  if(S.diagIndex >= DIAGNOSTIC.length) return finishDiagnostic();
+  const q = DIAGNOSTIC[S.diagIndex];
+  app.innerHTML = `
+  <section class="card" data-testid="diagnostic">
+    <span class="stage-tag">🎯 الاختبار القبلي التشخيصي</span>
+    <div class="q-meta"><span>السؤال ${S.diagIndex+1} من ${DIAGNOSTIC.length}</span>
+      <span>أجب بما تعرفه، بلا قلق: هذا يحدّد مسارك المناسب فقط</span></div>
+    <p class="q-text">${q.q}</p>
+    <div class="options">${q.options.map((o,i)=>
+      `<button class="opt" data-testid="diag-opt-${i}" data-i="${i}">${o}</button>`).join("")}
+    </div>
+  </section>`;
+  app.querySelectorAll(".opt").forEach(btn => btn.onclick = () => {
+    /* لا تغذية راجعة هنا عمدًا حتى لا يتأثر التشخيص */
+    S.diagAnswers[S.diagIndex] = Number(btn.dataset.i);
+    S.diagIndex++; save(); soundClick(); renderDiagnostic();
+  });
+}
+function finishDiagnostic(){
+  const correct = DIAGNOSTIC.reduce((n,q,i)=> n + (S.diagAnswers[i]===q.answer?1:0), 0);
+  S.diagScore = Math.round(100 * correct / DIAGNOSTIC.length);
+  DIAGNOSTIC.forEach((q,i)=>{ if(S.diagAnswers[i]!==q.answer) markWeak(q.skill); });
+  /* توجيه المسار: أقل من 50 تأسيسي، 50–80 تطبيقي، أعلى من 80 إثرائي */
+  S.track = S.diagScore < 50 ? "foundation" : (S.diagScore <= 80 ? "applied" : "enrichment");
+  logHistory(`الاختبار القبلي: ${S.diagScore}% ← ${TRACKS[S.track].name}`);
+  save(); soundWin(); renderTrackIntro();
+}
+
+/* ============================================================
+   المسار التكيّفي: محتوى مختلف لكل مسار + تدريب بتلميح عند الخطأ
+   ============================================================ */
+function renderTrackIntro(){
+  window.scrollTo({top:0});
+  S.stage = "track"; save(); renderTop();
+  const t = TRACKS[S.track];
+  let body = "";
+  if(S.track === "foundation"){
+    body = `<h3>🃏 بطاقات تعليمية: اضغط كل بطاقة لقلبها وقراءة معناها</h3>
+      <div class="flip-grid">${t.cards.map((c,i)=>`
+        <button class="flip ${S.flipped.includes(i)?"flipped":""}" data-testid="flip-${i}" data-i="${i}" aria-label="${c.title}">
+          <span class="flip-in">
+            <span class="face front"><span class="ic">${c.icon}</span><span class="t">${c.title}</span><span class="tap">اضغط لقلب البطاقة 👆</span></span>
+            <span class="face back">${c.back}</span>
+          </span>
+        </button>`).join("")}</div>
+      <div class="grid2">${t.examples.map(e=>`
+        <div class="mini"><div class="ic">${e.icon}</div><h3>${e.title}</h3>${e.text}</div>`).join("")}</div>`;
+  }else if(S.track === "applied"){
+    body = `<h3>🛠️ خريطة القطع ووظائفها قبل أن «تركّب حاسوبك»</h3>
+      <div style="overflow-x:auto"><table>
+        <tr><th>المكوّن</th><th>الفئة</th><th>الوظيفة</th></tr>
+        ${t.table.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join("")}
+      </table></div>`;
+  }else{
+    body = `<div class="grid2">${t.deep.map(d=>`
+      <div class="mini"><div class="ic">${d.icon}</div><h3>${d.title}</h3>${d.text}</div>`).join("")}</div>`;
+  }
+  app.innerHTML = `
+  <section class="card" data-testid="track-intro">
+    <span class="stage-tag">${t.icon} ${t.name}</span>
+    <h2>أهلًا ${esc(S.name)}! نتيجتك القبلية ${S.diagScore}%</h2>
+    <p class="sub">${t.intro}</p>
+    ${body}
+    <div class="actions"><div class="spacer"></div>
+      <button class="btn" id="toPractice" data-testid="to-practice">✍️ هيّا إلى التدريب</button>
+    </div>
+  </section>`;
+  app.querySelectorAll(".flip").forEach(f => f.onclick = () => {
+    f.classList.toggle("flipped"); soundClick();
+    const i = Number(f.dataset.i);
+    if(f.classList.contains("flipped") && !S.flipped.includes(i)){ S.flipped.push(i); award(2); save(); renderTop(); }
+  });
+  document.getElementById("toPractice").onclick = () => renderTrack();
+}
+function renderTrack(){
+  S.stage = "track"; save(); renderTop();
+  const t = TRACKS[S.track];
+  if(S.practiceIndex >= t.practice.length){
+    if(!S.practiceDone){ S.practiceDone = true; save(); }
+    return renderLab();
+  }
+  renderPracticeQuestion({
+    tag:`${t.icon} تدريب ${t.name}`, q:t.practice[S.practiceIndex],
+    meta:`التدريب ${S.practiceIndex+1} من ${t.practice.length}`,
+    testid:"practice",
+    onCorrect:() => { S.practiceIndex++; save(); renderTrack(); }
+  });
+}
+
+/* سؤال تدريبي عام: عند الخطأ تلميح يشرح السبب، ولا انتقال قبل الإجابة الصحيحة */
+function renderPracticeQuestion({tag, q, meta, testid, onCorrect}){
+  window.scrollTo({top:0});
+  let attempts = 0;
+  app.innerHTML = `
+  <section class="card" data-testid="${testid}">
+    <span class="stage-tag">${tag}</span>
+    <div class="q-meta"><span>${meta}</span><span>⭐ إجابة صحيحة من أول مرة = 10 نقاط</span></div>
+    <p class="q-text">${q.q}</p>
+    <div class="options">${q.options.map((o,i)=>
+      `<button class="opt" data-testid="${testid}-opt-${i}" data-i="${i}">${o}</button>`).join("")}
+    </div>
+    <div class="feedback" id="fb" data-testid="${testid}-feedback"></div>
+    <div class="actions"><div class="spacer"></div>
+      <button class="btn hidden" id="nextBtn" data-testid="${testid}-next">التالي ⬅️</button>
+    </div>
+  </section>`;
+  const fb = document.getElementById("fb"), next = document.getElementById("nextBtn");
+  app.querySelectorAll(".opt").forEach(btn => btn.onclick = () => {
+    const i = Number(btn.dataset.i);
+    if(i === q.answer){
+      btn.classList.add("correct"); soundOk();
+      app.querySelectorAll(".opt").forEach(b => b.disabled = true);
+      award(attempts === 0 ? 10 : 5);
+      if(attempts > 0) earnBadge("persevere");
+      fb.className = "feedback show ok"; fb.innerHTML = "✅ " + q.explain;
+      next.classList.remove("hidden"); save(); renderTop();
+    }else{
+      attempts++; soundBad(); btn.classList.add("wrong"); btn.disabled = true;
+      markWeak(q.skill); save();
+      fb.className = "feedback show hint";
+      fb.innerHTML = "💡 تلميح: " + q.hint + "<br>فكّر مرة أخرى وحاول من جديد، لن ننتقل حتى تستوعب الفكرة.";
+    }
+  });
+  next.onclick = () => { soundClick(); onCorrect(); };
+}
+
+/* ============================================================
+   مختبر التصنيف: سحب وإفلات + بديل نقر للجوال
+   ============================================================ */
+let selectedItem = null;
+function renderLab(){
+  window.scrollTo({top:0});
+  S.stage = "lab"; save(); renderTop();
+  const remaining = LAB_ITEMS.filter(it => !(it.id in S.labPlacements));
+  app.innerHTML = `
+  <section class="card" data-testid="lab">
+    <span class="stage-tag">🗂️ مختبر التصنيف</span>
+    <h2>صنّف كل مكوّن في فئته الصحيحة</h2>
+    <p class="sub">اسحب المكوّن وأفلته في الصندوق المناسب، أو على الجوال: اضغط المكوّن ثم اضغط الصندوق.
+    بقي <b data-testid="lab-remaining">${remaining.length}</b> من ${LAB_ITEMS.length}.</p>
+    <div class="lab-items" id="labPool" data-testid="lab-pool">
+      ${remaining.length ? remaining.map(it=>
+        `<button class="lab-item" draggable="true" data-testid="lab-item-${it.id}" data-id="${it.id}">${it.name}</button>`).join("")
+        : "<b>🎉 صنّفت كل المكونات!</b>"}
+    </div>
+    <div class="bins">${LAB_CATEGORIES.map(c=>`
+      <div class="bin" data-testid="bin-${c.id}" data-cat="${c.id}">
+        <h4>${c.name}</h4><div class="hintline">${c.hint}</div>
+        <div class="slot">${LAB_ITEMS.filter(it=>S.labPlacements[it.id]===c.id).map(it=>
+          `<span class="lab-item placed-ok">✅ ${it.name}</span>`).join("")}</div>
+      </div>`).join("")}
+    </div>
+    <div class="feedback" id="labFb" data-testid="lab-feedback"></div>
+    <div class="actions"><div class="spacer"></div>
+      <button class="btn ${remaining.length?"hidden":""}" id="labNext" data-testid="lab-next">التالي: لعبة اكتشف الدور ⬅️</button>
+    </div>
+  </section>`;
+  const fb = document.getElementById("labFb");
+  function place(itemId, catId){
+    const item = LAB_ITEMS.find(x=>x.id===itemId);
+    if(!item || item.id in S.labPlacements) return;
+    if(item.cat === catId){
+      S.labPlacements[item.id] = catId; award(8); soundOk();
+      if(Object.keys(S.labPlacements).length === LAB_ITEMS.length){
+        S.labDone = true; earnBadge("classifier");
+        logHistory("مختبر التصنيف: اكتمل تصنيف " + LAB_ITEMS.length + " مكونات");
+      }
+      save(); renderLab();
+      const f2 = document.getElementById("labFb");
+      f2.className = "feedback show ok"; f2.innerHTML = "✅ " + item.why;
+    }else{
+      soundBad(); markWeak("تصنيف المكونات"); save(); renderTop();
+      fb.className = "feedback show hint";
+      fb.innerHTML = "💡 ليس هنا. فكّر في وظيفة «" + item.name + "»: ماذا يفعل بالضبط؟ ثم جرّب صندوقًا آخر.";
+    }
+    selectedItem = null;
+  }
+  app.querySelectorAll(".lab-item[draggable]").forEach(el => {
+    el.addEventListener("dragstart", e => e.dataTransfer.setData("text/plain", el.dataset.id));
+    el.onclick = () => {
+      app.querySelectorAll(".lab-item").forEach(x=>x.classList.remove("selected"));
+      selectedItem = el.dataset.id; el.classList.add("selected"); soundClick();
+    };
+  });
+  app.querySelectorAll(".bin").forEach(bin => {
+    bin.addEventListener("dragover", e => { e.preventDefault(); bin.classList.add("over"); });
+    bin.addEventListener("dragleave", () => bin.classList.remove("over"));
+    bin.addEventListener("drop", e => {
+      e.preventDefault(); bin.classList.remove("over");
+      place(e.dataTransfer.getData("text/plain"), bin.dataset.cat);
+    });
+    bin.onclick = () => { if(selectedItem) place(selectedItem, bin.dataset.cat); };
+  });
+  const next = document.getElementById("labNext");
+  if(next) next.onclick = () => { soundClick(); renderRole(); };
+}
+
+/* ============================================================
+   لعبة «اكتشف الدور»: سيناريوهات حسب المسار
+   ============================================================ */
+function renderRole(){
+  S.stage = "role"; save(); renderTop();
+  const scenarios = ROLE_GAME[S.track];
+  if(S.roleIndex >= scenarios.length){
+    if(!S.roleDone){ S.roleDone = true; earnBadge("detective"); logHistory("لعبة اكتشف الدور: اكتملت"); save(); }
+    return renderPosttest();
+  }
+  renderPracticeQuestion({
+    tag:"🕵️ اكتشف الدور", q:scenarios[S.roleIndex],
+    meta:`السيناريو ${S.roleIndex+1} من ${scenarios.length}`,
+    testid:"role",
+    onCorrect:() => { S.roleIndex++; save(); renderRole(); }
+  });
+}
+
+/* ============================================================
+   الاختبار البعدي المستقل: أسئلة جديدة بلا تغذية راجعة أثناءه
+   ============================================================ */
+function renderPosttest(){
+  window.scrollTo({top:0});
+  S.stage = "posttest"; save(); renderTop();
+  if(S.postIndex >= POSTTEST.length) return finishPosttest();
+  const q = POSTTEST[S.postIndex];
+  app.innerHTML = `
+  <section class="card" data-testid="posttest">
+    <span class="stage-tag">📝 الاختبار البعدي</span>
+    <div class="q-meta"><span>السؤال ${S.postIndex+1} من ${POSTTEST.length}</span>
+      <span>أسئلة جديدة تقيس ما تعلمته فعلًا</span></div>
+    <p class="q-text">${q.q}</p>
+    <div class="options">${q.options.map((o,i)=>
+      `<button class="opt" data-testid="post-opt-${i}" data-i="${i}">${o}</button>`).join("")}
+    </div>
+  </section>`;
+  app.querySelectorAll(".opt").forEach(btn => btn.onclick = () => {
+    S.postAnswers[S.postIndex] = Number(btn.dataset.i);
+    S.postIndex++; save(); soundClick(); renderPosttest();
+  });
+}
+function finishPosttest(){
+  const correct = POSTTEST.reduce((n,q,i)=> n + (S.postAnswers[i]===q.answer?1:0), 0);
+  S.postScore = Math.round(100 * correct / POSTTEST.length);
+  POSTTEST.forEach((q,i)=>{ if(S.postAnswers[i]!==q.answer) markWeak(q.skill); });
+  if(S.postScore >= 80){ earnBadge("mastery"); award(30); }
+  else if(S.postScore >= 60) award(15);
+  S.completed = true;
+  logHistory(`الاختبار البعدي: ${S.postScore}% (القبلي كان ${S.diagScore}%)`);
+  save(); soundWin(); renderResult();
+}
+
+/* ============================================================
+   شاشة النتيجة
+   ============================================================ */
+function topWeaknesses(){
+  return Object.entries(S.weaknesses).sort((a,b)=>b[1]-a[1]);
+}
+function renderResult(){
+  window.scrollTo({top:0});
+  S.stage = "result"; save(); renderTop();
+  const gain = (S.postScore ?? 0) - (S.diagScore ?? 0);
+  const weak = topWeaknesses();
+  app.innerHTML = `
+  <section class="card hero" data-testid="result">
+    <div class="big">${S.postScore >= 80 ? "🏆" : S.postScore >= 60 ? "🎉" : "🌱"}</div>
+    <h2>${S.postScore >= 80 ? "إتقان رائع" : S.postScore >= 60 ? "أحسنت، تقدّم واضح" : "بداية جيدة، والمراجعة تصنع الفرق"} يا ${esc(S.name)}!</h2>
+    <div class="score-big" data-testid="post-score">${S.postScore}%</div>
+    <p class="sub">نتيجتك في الاختبار البعدي</p>
+    <div class="stat-grid">
+      <div class="stat"><div class="v">${S.diagScore}%</div><div class="k">الاختبار القبلي</div></div>
+      <div class="stat"><div class="v"><span dir="ltr">${gain >= 0 ? "+" : ""}${gain}%</span></div><div class="k">مقدار التقدّم</div></div>
+      <div class="stat"><div class="v">${TRACKS[S.track].icon}</div><div class="k">${TRACKS[S.track].name}</div></div>
+      <div class="stat"><div class="v">⭐ ${S.points}</div><div class="k">مجموع النقاط</div></div>
+    </div>
+    <div class="chips">${BADGES.map(b=>
+      `<span class="chip">${b.icon} ${b.name}${S.badges.includes(b.id)?" ✅":""}</span>`).join("")}</div>
+    ${weak.length ? `<div class="feedback info show" style="text-align:right">
+      📌 <b>موضوعات تستحق مراجعة سريعة:</b> ${weak.slice(0,3).map(w=>w[0]).join("، ")}.
+      ${S.postScore < 60 ? "ننصحك بإعادة الدرس وستلاحظ الفرق." : ""}</div>` : ""}
+    <div class="actions" style="justify-content:center">
+      <button class="btn" id="againBtn" data-testid="again-btn">🔄 العب من جديد</button>
+      <button class="btn ghost" onclick="window.print()">🖨️ طباعة النتيجة</button>
+    </div>
+  </section>`;
+  document.getElementById("againBtn").onclick = resetAll;
+}
+
+/* ============================================================
+   لوحة المعلم: ملخص الأداء ونقاط الضعف (محمية برمز PIN)
+   ============================================================ */
+const pinModal = document.getElementById("pinModal");
+document.getElementById("teacherBtn").onclick = () => {
+  document.getElementById("pinInput").value = "";
+  document.getElementById("pinError").textContent = "";
+  pinModal.classList.add("show");
+  document.getElementById("pinInput").focus();
+};
+document.getElementById("pinCancel").onclick = () => pinModal.classList.remove("show");
+function tryPin(){
+  if(document.getElementById("pinInput").value === TEACHER_PIN){
+    pinModal.classList.remove("show"); renderTeacher();
+  }else{
+    document.getElementById("pinError").textContent = "❌ الرمز غير صحيح، حاول مرة أخرى.";
+    soundBad();
+  }
+}
+document.getElementById("pinOk").onclick = tryPin;
+document.getElementById("pinInput").addEventListener("keydown", e => { if(e.key==="Enter") tryPin(); });
+
+function renderTeacher(){
+  const prevStage = S.stage;
+  S.stage = "teacher"; renderTop(); S.stage = prevStage; save();
+  const weak = topWeaknesses();
+  const diagDetail = DIAGNOSTIC.map((q,i)=>
+    `<tr><td>${q.q}</td><td>${q.skill}</td>
+     <td>${S.diagAnswers[i]===undefined?"—":(S.diagAnswers[i]===q.answer?"✅ صحيحة":"❌ خاطئة")}</td></tr>`).join("");
+  const postDetail = POSTTEST.map((q,i)=>
+    `<tr><td>${q.q}</td><td>${q.skill}</td>
+     <td>${S.postAnswers[i]===undefined?"—":(S.postAnswers[i]===q.answer?"✅ صحيحة":"❌ خاطئة")}</td></tr>`).join("");
+  app.innerHTML = `
+  <section class="card" data-testid="teacher-view">
+    <span class="stage-tag">👩‍🏫 لوحة المعلم</span>
+    <h2>ملخص أداء الطالب${S.name ? ": " + esc(S.name) : ""}</h2>
+    ${!S.name ? `<p class="sub">لا يوجد طالب بدأ الدرس على هذا الجهاز بعد.</p>` : `
+    <div class="stat-grid">
+      <div class="stat"><div class="v">${S.track ? TRACKS[S.track].icon + " " + TRACKS[S.track].name.replace("المسار ","") : "—"}</div><div class="k">المسار المحدد</div></div>
+      <div class="stat"><div class="v">${S.diagScore ?? "—"}${S.diagScore!==null?"%":""}</div><div class="k">الدرجة القبلية</div></div>
+      <div class="stat"><div class="v">${S.postScore ?? "—"}${S.postScore!==null?"%":""}</div><div class="k">الدرجة البعدية</div></div>
+      <div class="stat"><div class="v">⭐ ${S.points}</div><div class="k">النقاط</div></div>
+      <div class="stat"><div class="v">${progressPercent()}%</div><div class="k">نسبة إكمال الدرس</div></div>
+      <div class="stat"><div class="v">${S.badges.length}/${BADGES.length}</div><div class="k">الشارات</div></div>
+    </div>
+    <h3>📌 نقاط الضعف التي تحتاج مراجعة</h3>
+    ${weak.length ? `<div style="overflow-x:auto"><table>
+      <tr><th>المهارة</th><th>عدد مرات التعثر</th><th>توصية</th></tr>
+      ${weak.map(([skill,n])=>`<tr><td>${skill}</td><td>${n}</td>
+        <td>${n>=3?"إعادة شرح مركّزة مع أمثلة إضافية":n===2?"مراجعة سريعة وتدريب إضافي":"تنبيه خفيف أثناء الدرس"}</td></tr>`).join("")}
+      </table></div>` : `<p class="sub">لا نقاط ضعف مسجلة حتى الآن. 🎉</p>`}
+    <h3 style="margin-top:22px">🎯 تفاصيل الاختبار القبلي</h3>
+    <div style="overflow-x:auto"><table><tr><th>السؤال</th><th>المهارة</th><th>الإجابة</th></tr>${diagDetail}</table></div>
+    <h3 style="margin-top:22px">📝 تفاصيل الاختبار البعدي</h3>
+    <div style="overflow-x:auto"><table><tr><th>السؤال</th><th>المهارة</th><th>الإجابة</th></tr>${postDetail}</table></div>
+    ${S.history.length ? `<h3 style="margin-top:22px">🕘 سجل التقدم</h3>
+      <ul style="line-height:2">${S.history.map(h=>`<li>${esc(h)}</li>`).join("")}</ul>` : ""}
+    <p class="sub">ملاحظة: البيانات محفوظة على جهاز الطالب فقط (localStorage) ولا تُرسل لأي خادم.</p>`}
+    <div class="actions">
+      <button class="btn ghost" id="teacherBack" data-testid="teacher-back">⬅️ عودة للدرس</button>
+      <div class="spacer"></div>
+      <button class="btn ghost" id="exportBtn">⬇️ تصدير الملخص JSON</button>
+      <button class="btn danger" id="wipeBtn">🗑️ حذف بيانات الطالب</button>
+    </div>
+  </section>`;
+  document.getElementById("teacherBack").onclick = () => {
+    if(!S.name || S.stage === "welcome") renderWelcome(); else resumeStage();
+  };
+  document.getElementById("exportBtn").onclick = () => {
+    const blob = new Blob([JSON.stringify(S,null,2)], {type:"application/json"});
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "ملخص-أداء-" + (S.name || "طالب") + ".json";
+    a.click(); URL.revokeObjectURL(a.href);
+  };
+  document.getElementById("wipeBtn").onclick = resetAll;
+  window.scrollTo({top:0});
+}
+
+/* ---------- بدء التشغيل: استئناف تلقائي إن وُجد تقدم محفوظ ---------- */
+renderTop();
+renderWelcome();
+</script>
+</body>
+</html>
